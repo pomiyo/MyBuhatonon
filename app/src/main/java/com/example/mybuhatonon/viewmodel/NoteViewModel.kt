@@ -1,0 +1,24 @@
+package com.example.mybuhatonon.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.mybuhatonon.Note
+import com.example.mybuhatonon.NoteDao
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+
+open class NoteViewModel(private val noteDao: NoteDao) : ViewModel() {
+
+    val notes: Flow<List<Note>> = noteDao.getAllNotes()
+    fun addNote(note: Note) {
+        viewModelScope.launch {
+            noteDao.insert(note)
+        }
+    }
+
+    fun deleteNote(note: Note) {
+        viewModelScope.launch {
+            noteDao.delete(note)
+        }
+    }
+}
